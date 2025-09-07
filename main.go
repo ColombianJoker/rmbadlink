@@ -194,7 +194,7 @@ func printProgress(marker rune) {
 		fmt.Printf(" ")
 		blockCount++
 		if blockCount%config.rowSize == 0 {
-			fmt.Printf("[%0*d]\n", config.digits, count)
+			fmt.Printf("[%*d]\n", config.digits, count)
 			blockCount = 0
 		}
 	}

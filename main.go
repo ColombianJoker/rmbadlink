@@ -56,6 +56,7 @@ func main() {
 }
 
 // `parseArgs` parses the command-line arguments and populates the `config` struct.
+// `parseArgs` parses the command-line arguments and populates the `config` struct.
 func parseArgs() error {
 	config = Config{
 		blockSize: defaultBlockSize,
@@ -66,6 +67,9 @@ func parseArgs() error {
 	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
 		switch arg {
+		case "--help":
+			printHelp()
+			os.Exit(0)
 		case "--do":
 			config.do = true
 		case "-r", "--recursive":
@@ -194,4 +198,18 @@ func printProgress(marker rune) {
 			blockCount = 0
 		}
 	}
+}
+
+// `printHelp` prints the help message for the program.
+func printHelp() {
+	fmt.Printf("Usage: %s [OPTIONS] [PATH...]\n\n", os.Args[0])
+	fmt.Println("Find and optionally remove bad symbolic links.")
+	fmt.Println("\nOptions:")
+	fmt.Println("  --do               Remove bad links. If not given, prints the 'rm' command.")
+	fmt.Println("  -r, --recursive    Navigate arguments and their subdirectories recursively.")
+	fmt.Println("  -v, --verbose      Show progress with markers.")
+	fmt.Println("  --blockSize N      Set the number of markers per block (default: 10).")
+	fmt.Println("  --rowSize N        Set the number of blocks per row (default: 10).")
+	fmt.Println("  --digits N         Set the number of digits for the progress count (default: 6).")
+	fmt.Println("  --help             Display this help message and exit.")
 }

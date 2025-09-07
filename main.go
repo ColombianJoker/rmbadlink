@@ -182,7 +182,7 @@ func handleBadLink(path string) {
 		if config.verbose {
 			printProgress('+')
 		}
-		fmt.Printf("rm '%s'\n", path)
+		fmt.Printf("\nrm '%s'\n", path)
 	}
 }
 
